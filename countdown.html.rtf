@@ -1,0 +1,69 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!doctype html>\
+<html lang="de">\
+<head>\
+<meta charset="utf-8" />\
+<meta name="viewport" content="width=device-width,initial-scale=1" />\
+<title>Countdown zur Bundestagswahl 2029</title>\
+<style>\
+  :root\{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;\}\
+  body\{display:flex;align-items:center;justify-content:center;height:100vh;margin:0;\
+       background:linear-gradient(135deg,#f7f8fb,#e9f1ff);color:#0b1220\}\
+  .card\{background:white;padding:28px;border-radius:16px;\
+        box-shadow:0 8px 30px rgba(10,25,80,0.08);max-width:520px;width:92%;text-align:center\}\
+  h1\{margin:0 0 8px;font-size:20px\}\
+  .date\{color:#374151;margin-bottom:14px\}\
+  .clock\{display:flex;gap:10px;justify-content:center;margin-top:6px;flex-wrap:wrap\}\
+  .unit\{min-width:72px;padding:12px;border-radius:12px;background:#f3f6ff\}\
+  .n\{font-size:20px;font-weight:700\}\
+  .label\{font-size:12px;color:#6b7280;margin-top:6px\}\
+  .note\{margin-top:14px;font-size:12px;color:#6b7280\}\
+  .small\{font-size:12px;color:#94a3b8;margin-top:10px\}\
+</style>\
+</head>\
+<body>\
+  <div class="card">\
+    <h1>Countdown zur Bundestagswahl 2029</h1>\
+    <div class="date">Sonntag, 25. M\'e4rz 2029</div>\
+    <div class="clock">\
+      <div class="unit"><div class="n" id="days">--</div><div class="label">Tage</div></div>\
+      <div class="unit"><div class="n" id="hours">--</div><div class="label">Stunden</div></div>\
+      <div class="unit"><div class="n" id="minutes">--</div><div class="label">Minuten</div></div>\
+      <div class="unit"><div class="n" id="seconds">--</div><div class="label">Sekunden</div></div>\
+    </div>\
+    <div class="note">Zeitzone: Europe/Berlin</div>\
+    <div class="small">Quelle: Bundeswahlleiter \'96 sp\'e4tester Termin laut Gesetz 25. M\'e4rz 2029</div>\
+  </div>\
+\
+<script>\
+(function()\{\
+  // Wahltermin: 25. M\'e4rz 2029, 08:00 Uhr (Berlin-Zeit)\
+  const electionDate = new Date("2029-03-25T08:00:00+01:00");\
+\
+  function update()\{\
+    const now = new Date();\
+    const diff = electionDate - now;\
+    const s = Math.max(0, Math.floor(diff/1000));\
+    const d = Math.floor(s/86400);\
+    const h = Math.floor((s%86400)/3600);\
+    const m = Math.floor((s%3600)/60);\
+    const sec = s%60;\
+\
+    document.getElementById('days').textContent = d;\
+    document.getElementById('hours').textContent = h;\
+    document.getElementById('minutes').textContent = m;\
+    document.getElementById('seconds').textContent = sec;\
+  \}\
+\
+  update();\
+  setInterval(update,1000);\
+\})();\
+</script>\
+</body>\
+</html>}
